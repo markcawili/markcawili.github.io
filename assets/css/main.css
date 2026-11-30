@@ -3098,6 +3098,12 @@ input, select, textarea {
 	margin: 2em 0;
 }
 
+.project-figure.is-narrow {
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 640px;
+}
+
 .project-figure img {
 	border: 1px solid #000000;
 	border-radius: 6px;
