@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eat-With-Me breadboard schematic</title>
+<style>
+	html, body { margin: 0; padding: 0; background: #ffffff; }
+	svg { display: block; width: 100%; height: auto; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+	.ts { font-size: 12px; fill: #52514e; }
+	.th { font-size: 14px; font-weight: 500; fill: #0b0b0b; }
+</style>
+</head>
+<body>
+<svg id="bb" viewBox="0 0 680 1020" role="img" aria-labelledby="bb-title bb-desc">
+	<title id="bb-title">Eat-With-Me breadboard layout</title>
+	<desc id="bb-desc">Breadboard rows 1 to 63, columns a to j, showing the Arduino Uno connections for the tilt switch, button, LCD1602, contrast potentiometer, plate LED, spoon-rest and cup photoresistors, and buzzer. Jumpers at row 63 bridge the left power rails to the right power rails.</desc>
+</svg>
+<script>
+const S='http://www.w3.org/2000/svg',svg=document.getElementById('bb');
+function el(t,a,txt){const e=document.createElementNS(S,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;}
+const Y=r=>80+(r-1)*14;
+const C={a:290,b:304,c:318,d:332,e:346,f:374,g:388,h:402,i:416,j:430};
+const LP=248,LN=262,RN=458,RP=472;
+const RED='#E24B4A',BLK='#2C2C2A',WHT='#FFFFFF',BLU='#378ADD',GRN='#639922',AMB='#BA7517',UNK='#5F5E5A';
+function lab(x,y,t,anchor,cls){el('text',{x,y,'text-anchor':anchor||'end','dominant-baseline':'central',class:cls||'ts'},t);}
+function wire(pts,c){const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+ el('path',{d,fill:'none',stroke:'#888780','stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+ el('path',{d,fill:'none',stroke:c,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});
+ el('circle',{cx:pts[0][0],cy:pts[0][1],r:3,fill:c,stroke:'#444441','stroke-width':.8});}
+function res(x1,y1,x2,y2,body){wire([[x1,y1],[x2,y2]],'#B4B2A9');const mx=body!=null?body:(x1+x2)/2;
+ el('rect',{x:mx-9,y:y1-4,width:18,height:8,rx:3,fill:'#E8D3A8',stroke:'#854F0B','stroke-width':.8});}
+function hres(pts,bx,by){wire(pts,'#B4B2A9');el('rect',{x:bx-9,y:by-4,width:18,height:8,rx:3,fill:'#E8D3A8',stroke:'#854F0B','stroke-width':.8});}
+el('rect',{x:236,y:52,width:248,height:Y(63)+22-52,rx:6,fill:'#F1EFE8',stroke:'#D3D1C7'});
+el('rect',{x:356,y:60,width:8,height:Y(63)-52,fill:'#D3D1C7'});
+[[LP,RED],[LN,BLU],[RN,BLU],[RP,RED]].forEach(([x,c])=>el('line',{x1:x,y1:Y(1)-8,x2:x,y2:Y(63)+8,stroke:c,'stroke-width':1.2,opacity:.55}));
+for(let r=1;r<=63;r++){for(const k in C)el('circle',{cx:C[k],cy:Y(r),r:2.2,fill:'#B4B2A9'});[LP,LN,RN,RP].forEach(x=>el('circle',{cx:x,cy:Y(r),r:1.8,fill:'#B4B2A9'}));}
+for(const k in C)el('text',{x:C[k],y:66,'text-anchor':'middle','dominant-baseline':'central',class:'ts',style:'fill:#5F5E5A'},k);
+[1,5,10,15,20,25,30,35,40,45,50,55,60].forEach(r=>lab(492,Y(r),String(r),'start'));
+el('text',{x:LP,y:Y(63)+34,'text-anchor':'middle','dominant-baseline':'central',class:'ts'},'+');
+el('text',{x:LN,y:Y(63)+34,'text-anchor':'middle','dominant-baseline':'central',class:'ts'},'−');
+el('text',{x:RN,y:Y(63)+34,'text-anchor':'middle','dominant-baseline':'central',class:'ts'},'−');
+el('text',{x:RP,y:Y(63)+34,'text-anchor':'middle','dominant-baseline':'central',class:'ts'},'+');
+wire([[LN,Y(1)],[LN,22],[226,22]],BLK);lab(222,22,'Uno GND');
+wire([[LP,Y(1)],[LP,38],[226,38]],RED);lab(222,38,'Uno 5V');
+wire([[C.a,Y(3)],[232,Y(3)]],WHT);lab(228,Y(3),'D2');
+wire([[C.a,Y(4)],[LN,Y(4)]],UNK);lab(228,Y(4),'tilt → GND');
+wire([[C.e,Y(3)],[530,Y(3)]],AMB);wire([[C.e,Y(4)],[530,Y(4)]],AMB);
+el('rect',{x:530,y:Y(2)-4,width:130,height:Y(5)-Y(2)+8,rx:6,fill:'#FAEEDA',stroke:'#854F0B','stroke-width':.6});
+el('text',{x:595,y:Y(3)-2,'text-anchor':'middle','dominant-baseline':'central',class:'th',style:'fill:#633806'},'Tilt switch');
+el('text',{x:595,y:Y(4)+6,'text-anchor':'middle','dominant-baseline':'central',class:'ts',style:'fill:#854F0B'},'on spoon, F-M wires');
+el('rect',{x:338,y:Y(9)-7,width:44,height:Y(10)-Y(9)+14,rx:3,fill:'#444441'});
+el('circle',{cx:360,cy:(Y(9)+Y(10))/2,r:5,fill:'#888780'});
+wire([[C.g,Y(9)],[RN,Y(9)]],WHT);lab(520,Y(9),'button → right − rail','start');
+wire([[C.a,Y(10)],[232,Y(10)]],WHT);lab(228,Y(10),'D3 (button)');
+el('rect',{x:284,y:Y(15)-6,width:12,height:Y(30)-Y(15)+12,rx:2,fill:'#2C2C2A',opacity:.85});
+lab(228,Y(13),'LCD1602, pins in col a');
+for(let r=15;r<=30;r++)el('circle',{cx:C.a,cy:Y(r),r:2.4,fill:'#FAC775'});
+wire([[C.b,Y(15)],[LN,Y(15)]],BLK);lab(228,Y(15),'1 VSS → GND');
+wire([[C.b,Y(16)],[LP,Y(16)]],BLK);lab(228,Y(16),'2 VDD → 5V');
+wire([[C.b,Y(17)],[360,Y(17)],[360,Y(34)],[C.h,Y(34)]],BLK);lab(228,Y(17),'3 V0 → pot (34h)');
+wire([[C.b,Y(18)],[232,Y(18)]],BLK);lab(228,Y(18),'4 RS → D7');
+wire([[C.b,Y(19)],[LN,Y(19)]],WHT);lab(228,Y(19),'5 RW → GND');
+wire([[C.b,Y(20)],[232,Y(20)]],WHT);lab(228,Y(20),'6 E → D12');
+lab(228,Y(22),'7–10 not connected');
+[['11 D4','A2'],['12 D5','A3'],['13 D6','A4'],['14 D7','A5']].forEach(([n,p],k)=>{const r=25+k;wire([[C.b,Y(r)],[232,Y(r)]],BLU);lab(228,Y(r),n+' → '+p);});
+res(C.b,Y(29),LP,Y(29),272);lab(228,Y(29),'15 A → 220 Ω → 5V');
+wire([[C.b,Y(30)],[LN,Y(30)]],WHT);lab(228,Y(30),'16 K → GND');
+wire([[C.d,Y(33)],[LP,Y(33)]],BLK);wire([[C.d,Y(35)],[LN,Y(35)]],BLK);
+el('rect',{x:339,y:Y(33)-7,width:56,height:Y(35)-Y(33)+14,rx:6,fill:'#185FA5',opacity:.9});
+[[C.e,Y(33)],[C.e,Y(35)],[C.g,Y(34)]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:2.6,fill:'#E6F1FB'}));
+lab(228,Y(33),'pot leg → 5V');lab(228,Y(34),'10k pot (contrast)');lab(228,Y(35),'pot leg → GND');
+wire([[C.a,Y(46)],[232,Y(46)]],WHT);lab(228,Y(46),'D10 (plate LED)');
+res(C.b,Y(46),C.f,Y(46),339);
+wire([[C.i,Y(46)],[438,Y(46)]],'#B4B2A9');wire([[450,Y(46)],[RN,Y(46)]],'#B4B2A9');
+el('circle',{cx:444,cy:Y(46),r:6,fill:'#FAC775',stroke:'#BA7517','stroke-width':1});
+lab(520,Y(46),'LED, long leg 46i','start');
+wire([[C.a,Y(51)],[LP,Y(51)]],RED);lab(228,Y(51),'spoon-rest LDR');
+wire([[C.b,Y(52)],[232,Y(52)]],RED);lab(228,Y(52),'A0');
+hres([[C.e,Y(52)],[C.e,Y(52)+7],[LN,Y(52)+7]],285,Y(52)+7);
+el('ellipse',{cx:C.d,cy:(Y(51)+Y(52))/2,rx:6,ry:10,fill:'#F0997B',stroke:'#993C1D','stroke-width':.8});
+wire([[C.a,Y(57)],[LP,Y(57)]],GRN);lab(228,Y(57),'cup LDR');
+wire([[C.b,Y(58)],[232,Y(58)]],GRN);lab(228,Y(58),'A1');
+hres([[C.e,Y(58)],[C.e,Y(58)+7],[LN,Y(58)+7]],285,Y(58)+7);
+el('ellipse',{cx:C.d,cy:(Y(57)+Y(58))/2,rx:6,ry:10,fill:'#F0997B',stroke:'#993C1D','stroke-width':.8});
+lab(228,Y(53)+2,'10 kΩ → GND');lab(228,Y(59)+2,'10 kΩ → GND');
+wire([[C.f,Y(61)],[516,Y(61)]],WHT);lab(520,Y(61),'D8 (buzzer)','start');
+wire([[C.j,Y(61)],[438,Y(62)]],'#B4B2A9');wire([[452,Y(62)],[RN,Y(62)]],'#B4B2A9');
+el('circle',{cx:445,cy:Y(62),r:7,fill:'#2C2C2A'});
+lab(520,Y(62)+2,'buzzer, long leg 61j','start');
+wire([[LP,Y(63)],[LP,Y(63)+14],[RP,Y(63)+14],[RP,Y(63)]],RED);
+el('circle',{cx:RP,cy:Y(63),r:3,fill:RED,stroke:'#444441','stroke-width':.8});
+wire([[LN,Y(63)],[LN,Y(63)+7],[RN,Y(63)+7],[RN,Y(63)]],BLK);
+el('circle',{cx:RN,cy:Y(63),r:3,fill:BLK,stroke:'#444441','stroke-width':.8});
+lab(520,Y(63)+10,'row 63: + to +, − to −','start');
+</script>
+</body>
+</html>

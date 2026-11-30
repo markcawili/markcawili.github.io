@@ -38,12 +38,18 @@
 				sketchSet = $carousel.data('sketch-set') || 'bubble',
 				sketchPrefix = sketchSet === 'cadplus' ? 'cad_conceptplus' : sketchSet + '_concept',
 				sketchName = sketchSet === 'cadplus' ? 'CAD concept plus' : 'Bubble concept',
-				images = [1, 2, 3, 4].map(function(number) {
-					return {
-						src: 'images/' + sketchPrefix + number + '.png',
-						alt: sketchName + ' sketch ' + number
-					};
-				}),
+				explicitImages = $carousel.data('images'),
+				explicitAlts = String($carousel.data('alts') || '').split('|'),
+				images = explicitImages
+					? String(explicitImages).split(',').map(function(src, i) {
+						return { src: $.trim(src), alt: explicitAlts[i] || '' };
+					})
+					: [1, 2, 3, 4].map(function(number) {
+						return {
+							src: 'images/' + sketchPrefix + number + '.png',
+							alt: sketchName + ' sketch ' + number
+						};
+					}),
 				currentIndex = 0;
 
 			function showImage(index) {

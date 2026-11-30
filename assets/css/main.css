@@ -3094,6 +3094,48 @@ input, select, textarea {
 	margin-bottom: 2em;
 }
 
+.project-figure {
+	margin: 2em 0;
+}
+
+.project-figure img {
+	border: 1px solid #000000;
+	border-radius: 6px;
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+.project-figure figcaption {
+	font-size: 0.9em;
+	font-style: italic;
+	margin-top: 0.75em;
+	text-align: center;
+}
+
+.project-references {
+	font-size: 0.8em;
+}
+
+.sketch-carousel.is-portrait {
+	max-width: 640px;
+}
+
+.sketch-carousel.is-portrait .sketch-carousel-image {
+	aspect-ratio: 3 / 4;
+}
+
+.schematic-iframe {
+	aspect-ratio: 680 / 1020;
+	border: 1px solid #000000;
+	border-radius: 6px;
+	display: block;
+	height: auto;
+	margin: 2em auto;
+	max-width: 680px;
+	width: 100%;
+}
+
 .video-demo {
 	border-radius: 8px;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);

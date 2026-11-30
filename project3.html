@@ -1,0 +1,148 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Eat-With-Me</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header" class="project-page-header">
+						<div class="inner">
+							<a href="index.html" class="back-home icon solid fa-arrow-left" aria-label="Back home"></a>
+							<h1 class="project-page-title">Eat-With-Me</h1>
+						</div>
+					</header>
+
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+							<p>Eat-With-Me is a pair of augmented placemats for a person with Alzheimer's or dementia eating beside a caregiver or family member. When the caregiver takes a bite, the patient's plate glows from below, so the caregiver's own eating becomes a cue for the patient to eat. The patient's utensils, cup and plate stay ordinary; only the caregiver's spoon is wired.</p>
+
+							<h2 class="h2-heading">Brainstorming</h2>
+							<p>As a group, we first diverged and sketched on our own around the general theme of eating, and how sensors could improve it as an augmented system. Ideas ranged from augmenting everyday dining objects like glasses and plates with visual and audio output, to flavour encoding for assisted living and restaurants, eating together over long distances, cooking alone, and basic dining help like keeping food warm and water refilled.</p>
+							<p>When we came back together, the team wanted sensing input that was not literal or manual, so the inputs were drawn from the sensation-centred, object-based ideas in my sketches and Fion's. Every member had leaned on auditory and visual cues for output, so those shaped the final output design. The direction we all agreed on came from Wish's sketch: accessibility and assisted eating, a meaningful angle for people who struggle with eating.</p>
+							<p>We settled on people with Alzheimer's and dementia as our focus group. Research suggests that eating together helps: staff eating with residents has been observed to change mealtime behaviour, social dining supports food and drink intake, and eating alone has been associated with cognitive decline in older adults. Our system keeps that relationship at the centre of the meal, with the Arduino acting as a mediating, assistive piece of technology.</p>
+							<p>Since sensory changes to the environment can help sustain food and fluid intake for people with dementia, the main output is a steady, non-flashing LED light to avoid overstimulation, with a soft buzzer chime as an indirect auditory prompt.</p>
+
+							<h2 class="h2-heading">Sketches</h2>
+							<p>My initial sketches explored dining objects with sensors and visual-audio output: pressure-sensing pads under phones and glasses, a plate that detects when it is near empty, refill alerts and a covered dish that reveals itself when a person sits.</p>
+							<section class="sketch-carousel" aria-label="Mark's initial sketches"
+								data-images="images/eatwithme_sketch1.jpg,images/eatwithme_sketch2.jpg,images/eatwithme_sketch3.jpg,images/eatwithme_sketch4.jpg"
+								data-alts="Sketch of a phone on a force-sensitive pad and a plate with a sensor|Sketch of pressure-plate glasses and a toast LCD with a speaker|Sketch of a refill alert, level-sensing teacups and a covered dish|Sketch of a plate that detects when it is near empty and a roulette for who gets the last bite">
+								<div class="sketch-carousel-viewport">
+									<img class="sketch-carousel-image" src="images/eatwithme_sketch1.jpg" alt="Sketch of a phone on a force-sensitive pad and a plate with a sensor" />
+								</div>
+								<button type="button" class="sketch-carousel-control sketch-carousel-prev" aria-label="Previous sketch">
+									<span class="icon solid fa-arrow-left" aria-hidden="true"></span>
+								</button>
+								<button type="button" class="sketch-carousel-control sketch-carousel-next" aria-label="Next sketch">
+									<span class="icon solid fa-arrow-right" aria-hidden="true"></span>
+								</button>
+								<p class="sketch-carousel-status" aria-live="polite">1 / 4</p>
+							</section>
+							<p>After the research, we made a final sketch of the system based on the functionality we had working.</p>
+							<figure class="project-figure">
+								<img src="images/eatwithme_initial_final_sketch.jpg" alt="Hand-drawn final sketch of the caregiver and diner placemats, interaction flow and pin map" loading="lazy" />
+								<figcaption>Initial final sketch based on existing functionality.</figcaption>
+							</figure>
+							<figure class="project-figure">
+								<img src="images/eatwithme_final_sketch.jpg" alt="Eat-With-Me placemats poster showing the goal, key insight, six-step interaction flow, system build, pin map, physical build and kit components" loading="lazy" />
+								<figcaption>Final sketch, a cleaned-up version of the hand-drawn sketch generated with ChatGPT.</figcaption>
+							</figure>
+
+							<h2 class="h2-heading">Prototype</h2>
+							<p>We first tested the augmented system in <a href="https://www.tinkered.ai/">Tinkered</a>, an environment for prototyping Arduino devices, then refined it into the final prototype used for the build.</p>
+							<figure class="project-figure">
+								<img src="images/eatwithme_initial_prototype.jpg" alt="Initial Tinkered prototype: an Arduino Uno, breadboard and LCD wired together" loading="lazy" />
+								<figcaption>Initial prototype testing the functionality of the augmented system.</figcaption>
+							</figure>
+							<figure class="project-figure">
+								<img src="images/eatwithme_final_prototype.jpg" alt="Final Tinkered prototype: an Arduino Uno, full breadboard and LCD" loading="lazy" />
+								<figcaption>Final prototype of the Arduino device. <a href="https://app.tinkered.ai/community/e0023a46-2394-49af-b2d6-47a2d67d499b/eat-with-me-dementia-dining-cue">View it on Tinkered.</a></figcaption>
+							</figure>
+							<p>My main contribution was helping with prototyping and physically wiring the Arduino and its components on the breadboard. The photos below show each part of the build.</p>
+							<section class="sketch-carousel is-portrait" aria-label="Prototype component photos"
+								data-images="images/eatwithme_component1.jpg,images/eatwithme_component2.jpg,images/eatwithme_component3.jpg,images/eatwithme_component4.jpg,images/eatwithme_component5.jpg"
+								data-alts="Button used to calibrate the photoresistors and to end and reset meals|Buzzer for auditory signalling|Yellow LED, placed around the plate for visual signalling|Photoresistors for the diner spoon and the diner coaster|Tilt ball switch on the caregiver spoon">
+								<div class="sketch-carousel-viewport">
+									<img class="sketch-carousel-image" src="images/eatwithme_component1.jpg" alt="Button used to calibrate the photoresistors and to end and reset meals" />
+								</div>
+								<button type="button" class="sketch-carousel-control sketch-carousel-prev" aria-label="Previous photo">
+									<span class="icon solid fa-arrow-left" aria-hidden="true"></span>
+								</button>
+								<button type="button" class="sketch-carousel-control sketch-carousel-next" aria-label="Next photo">
+									<span class="icon solid fa-arrow-right" aria-hidden="true"></span>
+								</button>
+								<p class="sketch-carousel-status" aria-live="polite">1 / 5</p>
+							</section>
+							<p>The breadboard layout below shows how each component connects to the Arduino.</p>
+							<iframe
+								src="schematic.html"
+								title="Eat-With-Me breadboard schematic"
+								class="schematic-iframe"
+								loading="lazy">
+							</iframe>
+
+
+							<h2 class="h2-heading">The Final Product</h2>
+							<p>The final implementation is a working example of how an assistive Arduino system can improve eating together for a person with dementia and their caregiver in a one-on-one mealtime.</p>
+							<ol>
+								<li><b>Start and calibrate:</b> set the light thresholds with the button.</li>
+								<li><b>Caregiver takes a bite:</b> the tilt switch detects the bite and lights the diner's plate for about 5 to 8 seconds.</li>
+								<li><b>Diner picks up their spoon:</b> the photoresistor under the spoon rest detects the lift, the glow fades and the timer resets.</li>
+								<li><b>No bite for 4 minutes:</b> the plate pulses three times with a soft chime and the LCD prompts "Eat together now".</li>
+								<li><b>Sips are tracked:</b> lifting the cup logs a sip. If there is no sip for 10 minutes, the coaster LED glows.</li>
+								<li><b>Meal summary:</b> press the button to end the meal and see a summary on the LCD.</li>
+							</ol>
+							<div class="table-wrapper">
+								<table>
+									<thead>
+										<tr><th>Hardware</th><th>Role</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>Tilt ball switch in the caregiver's spoon</td><td>Detects a caregiver's bite</td></tr>
+										<tr><td>Photoresistor under the patient's spoon rest</td><td>Detects the patient picking up their spoon</td></tr>
+										<tr><td>Photoresistor under the patient's cup coaster</td><td>Detects a sip</td></tr>
+										<tr><td>Plate LEDs through a PN2222 transistor</td><td>Plate glow and gentle pulse</td></tr>
+										<tr><td>Coaster LED</td><td>Drink reminder</td></tr>
+										<tr><td>Passive buzzer</td><td>One soft chime</td></tr>
+										<tr><td>LCD1602 and button</td><td>Caregiver display and controls</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<h2 class="h2-heading">Video Demo</h2>
+							<video class="video-demo" controls preload="metadata" aria-label="Eat-With-Me video demo">
+								<source src="./videos/eat-with-me-demo.mp4" type="video/mp4" />
+								<p>Your browser cannot play this video. <a href="./videos/eat-with-me-demo.mp4">Download the Eat-With-Me video demo.</a></p>
+							</video>
+						</div>
+					</div>
+
+					<footer class="project-footer">
+						<a href="index.html" class="project-footer-logo" aria-label="Back to portfolio home">
+							<img src="images/cat_no_tongue.png" alt="Cat logo" />
+						</a>
+					</footer>
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
