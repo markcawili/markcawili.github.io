@@ -3101,7 +3101,13 @@ input, select, textarea {
 .project-figure.is-narrow {
 	margin-left: auto;
 	margin-right: auto;
-	max-width: 640px;
+	width: 50%;
+}
+
+@media screen and (max-width: 736px) {
+	.project-figure.is-narrow {
+		width: 100%;
+	}
 }
 
 .project-figure img {
